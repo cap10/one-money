@@ -9,6 +9,7 @@ import org.springframework.core.env.Environment;
 import org.springframework.stereotype.Service;
 import zw.co.jugaad.onemoneypayment.client.OneMoneyFeignClient;
 import zw.co.jugaad.onemoneypayment.dto.C2BPushRequestDto;
+import zw.co.jugaad.onemoneypayment.dto.C2BPushResponseDto;
 import zw.co.jugaad.onemoneypayment.util.OneMoneyCrypto;
 import zw.co.jugaad.onemoneypayment.dto.OneMoneyTransactionRequestDto;
 
@@ -30,11 +31,11 @@ public class OneMoneyPayment {
 
     private final Environment environment;
 
-    public C2BPushRequestDto pay(final String mobile,
-                                 final BigDecimal amount,
-                                 final String currencyCode,
-                                 final String reference,
-                                 final String merchantName) throws Exception {
+    public C2BPushResponseDto pay(final String mobile,
+                                  final BigDecimal amount,
+                                  final String currencyCode,
+                                  final String reference,
+                                  final String merchantName) throws Exception {
         log.debug("Payment Request: mobile :  {}: amount: {} : currency : {} : reference: {} : merchantName: {}", mobile, amount, currencyCode, reference, merchantName);
 
         final OneMoneyTransactionRequestDto oneMoneyTransactionRequestDto = new OneMoneyTransactionRequestDto();
@@ -75,10 +76,8 @@ public class OneMoneyPayment {
                 .signData(signedData)
                 .build();
 
-        log.debug("pay c2bPushRequestDto:{}", c2bPushRequestDto);
+        log.debug("pay c2bPushRequestDto:{}", objectMapper.writeValueAsString(c2bPushRequestDto));
 
-        CompletableFuture.runAsync(() -> oneMoneyFeignClient.initiateC2BPayment(c2bPushRequestDto));
-
-        return c2bPushRequestDto;
+        return oneMoneyFeignClient.initiateC2BPayment(c2bPushRequestDto);
     }
 }

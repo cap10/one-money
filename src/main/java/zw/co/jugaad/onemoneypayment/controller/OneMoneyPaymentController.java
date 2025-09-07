@@ -19,7 +19,7 @@ public class OneMoneyPaymentController {
     private final OneMoneyPayment paymentService;
 
     @Autowired
-    public OneMoneyPaymentController( OneMoneyPayment paymentService) {
+    public OneMoneyPaymentController(OneMoneyPayment paymentService) {
         this.paymentService = paymentService;
     }
 
