@@ -1,0 +1,16 @@
+server:
+  port: 80
+  servlet:
+    context-path: /api/netone
+
+jump:
+  server:
+    target:
+      host: "http://172.28.255.24:8087"
+
+
+logging:
+  level:
+    root: info
+    zw.co.jugaad.onemoneypayment: debug
+    org.springframework.cloud.openfeign: debug

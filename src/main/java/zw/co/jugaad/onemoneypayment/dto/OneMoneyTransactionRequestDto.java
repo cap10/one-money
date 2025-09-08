@@ -16,8 +16,8 @@ public class OneMoneyTransactionRequestDto implements Serializable {
     @JsonProperty("transOrderNo")
     private String transactionOrderNumber;
 
-    @JsonProperty("amt")
-    private BigDecimal amount;
+    @JsonProperty("orderAmt")
+    private String amount;
 
     @JsonProperty("currency")
     private String currency;
@@ -35,7 +35,7 @@ public class OneMoneyTransactionRequestDto implements Serializable {
     public String toString() {
         return "OneMoneyTransactionRequestDto{" +
                 "transactionOrderNumber='" + transactionOrderNumber + '\'' +
-                ", amount=" + (amount != null ? amount.toPlainString() : "null") +
+                ", amount=" + (amount != null ? amount : "null") +
                 ", currency='" + currency + '\'' +
                 ", mobileNumber='" + mobileNumber + '\'' +
                 ", goodsName='" + goodsName + '\'' +

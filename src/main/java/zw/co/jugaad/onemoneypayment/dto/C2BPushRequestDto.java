@@ -19,10 +19,13 @@ public class C2BPushRequestDto implements Serializable {
     private static final long serialVersionUID = -493470976172465686L;
 
     @JsonProperty("timestamp")
-    private long timestamp;
+    private String timestamp;
 
     @JsonProperty("random")
     private String random;
+
+    @JsonProperty("language")
+    private String language;
 
     @JsonProperty("encryptKeyId")
     private String encryptKeyId;
@@ -38,4 +41,6 @@ public class C2BPushRequestDto implements Serializable {
 
     @JsonProperty("signData")
     private String signData;
+
+
 }

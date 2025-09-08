@@ -1,0 +1,19 @@
+version: '3'
+services:
+
+
+  cbs-pos-api:
+    build: .
+    image: cap10/myrepository:jump-server
+    container_name: jump-server
+    platform: linux/amd64
+    network_mode: host
+
+
+
+
+
+
+
+
+
